@@ -277,7 +277,7 @@ struct audio_stream_out {
      * This method might produce multiple PCM outputs or hardware accelerated
      * codecs, such as MP3 or AAC.
      */
-    int (*set_volume)(struct audio_stream_out *stream, float left, float right);
+    int (*set_volume)(struct audio_stream_out *stream, float left, float right) FP_ATTRIB;
 
     /**
      * Write audio buffer to driver. Returns number of bytes written, or a
@@ -510,7 +510,7 @@ struct audio_stream_out {
      *         -EINVAL if the arguments are invalid
      *         -ENOSYS if the function is not available
      */
-    int (*set_audio_description_mix_level)(struct audio_stream_out *stream, const float leveldB);
+    int (*set_audio_description_mix_level)(struct audio_stream_out *stream, const float leveldB) FP_ATTRIB;
 
     /**
      * Retrieves current playback rate parameters.
@@ -611,7 +611,7 @@ struct audio_stream_in {
 
     /** set the input gain for the audio driver. This method is for
      *  for future use */
-    int (*set_gain)(struct audio_stream_in *stream, float gain);
+    int (*set_gain)(struct audio_stream_in *stream, float gain) FP_ATTRIB;
 
     /** Read audio buffer in from audio driver. Returns number of bytes read, or a
      *  negative status_t. If at least one frame was read prior to the error,
@@ -754,7 +754,7 @@ struct audio_stream_in {
      * \return OK if the call is successful, an error code otherwise.
      */
     int (*set_microphone_field_dimension)(const struct audio_stream_in *stream,
-                                          float zoom);
+                                          float zoom) FP_ATTRIB;
 
     /**
      * Called when the metadata of the stream's sink has been changed.
@@ -864,14 +864,14 @@ struct audio_hw_device {
     int (*init_check)(const struct audio_hw_device *dev);
 
     /** set the audio volume of a voice call. Range is between 0.0 and 1.0 */
-    int (*set_voice_volume)(struct audio_hw_device *dev, float volume);
+    int (*set_voice_volume)(struct audio_hw_device *dev, float volume) FP_ATTRIB;
 
     /**
      * set the audio volume for all audio activities other than voice call.
      * Range between 0.0 and 1.0. If any value other than 0 is returned,
      * the software mixer will emulate this capability.
      */
-    int (*set_master_volume)(struct audio_hw_device *dev, float volume);
+    int (*set_master_volume)(struct audio_hw_device *dev, float volume) FP_ATTRIB;
 
     /**
      * Get the current master volume value for the HAL, if the HAL supports
