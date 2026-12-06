@@ -2592,7 +2592,7 @@ typedef int32_t /*hwc2_error_t*/ (*HWC2_PFN_SET_LAYER_DISPLAY_FRAME)(
  */
 typedef int32_t /*hwc2_error_t*/ (*HWC2_PFN_SET_LAYER_PLANE_ALPHA)(
         hwc2_device_t* device, hwc2_display_t display, hwc2_layer_t layer,
-        float alpha);
+        float alpha) FP_ATTRIB;
 
 /* setLayerSidebandStream(..., stream)
  * Descriptor: HWC2_FUNCTION_SET_LAYER_SIDEBAND_STREAM
@@ -2899,7 +2899,7 @@ typedef int32_t /*hwc_error_t*/ (*HWC2_PFN_GET_DISPLAY_BRIGHTNESS_SUPPORT)(hwc2_
  *   HWC2_ERROR_NO_RESOURCES  when the brightness cannot be applied.
  */
 typedef int32_t /*hwc_error_t*/ (*HWC2_PFN_SET_DISPLAY_BRIGHTNESS)(hwc2_device_t* device,
-        hwc2_display_t display, float brightness);
+        hwc2_display_t display, float brightness) FP_ATTRIB;
 
 /* Composer 2.4 additions */
 

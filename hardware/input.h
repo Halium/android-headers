@@ -461,7 +461,7 @@ typedef struct input_host_callbacks {
      */
     void (*input_report_definition_declare_usage_int)(input_host_t* host,
             input_report_definition_t* report, input_collection_id_t id,
-            input_usage_t usage, int32_t min, int32_t max, float resolution);
+            input_usage_t usage, int32_t min, int32_t max, float resolution) FP_ATTRIB;
 
     /**
      * Declare a set of boolean usages with the given properties.  The report and collection

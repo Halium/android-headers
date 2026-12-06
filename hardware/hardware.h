@@ -23,6 +23,24 @@
 #include <cutils/native_handle.h>
 #include <system/graphics.h>
 
+/*
+ * Android's 32-bit ARM code passes floating point arguments in core
+ * registers (the base AAPCS), whatever FPU it was built for. A hard-float
+ * host (armhf, __ARM_PCS_VFP) passes them in VFP registers, so it has to call
+ * a HAL function that takes a float or a double through a pointer declared
+ * with the Android convention, or the HAL reads whatever is in the core
+ * register instead. FP_ATTRIB is libhybris' name for it
+ * (hybris/common/floating_point_abi.h), defined the same way, so both can be
+ * included together. It makes no difference anywhere but on armhf.
+ */
+#ifndef FP_ATTRIB
+#  ifdef __ARM_PCS_VFP
+#    define FP_ATTRIB __attribute__((pcs("aapcs")))
+#  else
+#    define FP_ATTRIB
+#  endif
+#endif
+
 __BEGIN_DECLS
 
 /*

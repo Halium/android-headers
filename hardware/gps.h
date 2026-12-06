@@ -28,12 +28,6 @@
 
 #include "gnss-base.h"
 
-#ifdef __ARM_PCS_VFP
-#define FP_ATTRIB __attribute__((pcs("aapcs")))
-#else
-#define FP_ATTRIB
-#endif
-
 __BEGIN_DECLS
 
 /*
