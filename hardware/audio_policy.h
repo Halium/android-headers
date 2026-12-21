@@ -327,7 +327,7 @@ struct audio_policy_service_ops {
                              audio_stream_type_t stream,
                              float volume,
                              audio_io_handle_t output,
-                             int delay_ms);
+                             int delay_ms) FP_ATTRIB;
 
     /* invalidate a stream type, causing a reroute to an unspecified new output */
     int (*invalidate_stream)(void *service,
@@ -363,7 +363,7 @@ struct audio_policy_service_ops {
     /* set down link audio volume. */
     int (*set_voice_volume)(void *service,
                             float volume,
-                            int delay_ms);
+                            int delay_ms) FP_ATTRIB;
 
     /* move effect to the specified output */
     int (*move_effects)(void *service,
